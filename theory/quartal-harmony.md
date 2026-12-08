@@ -135,4 +135,20 @@ fourths, share two notes in circles of 4ths and 5ths.
 ## 6. Practice
 
 The Flavia Piano PoC chapter `quartal-harmony` drills sections 3 to 5. It has each perfect chord type (quartal chord,
-sus4, sus2) on all 17 key spellings, shuffled, and the six circles of each type, in A, D, G, C, F, B♭ and E♭ major.
+sus4, sus2) on all 17 key spellings, shuffled, and the six circles of each type, to practise harmonies for Ottoman
+makam music. The circles go through B♭, F, C, G and D Rast in turn, where C Rast puts Rast's first degree on C.
+
+Each circle has two sections, one for each of two makam scales as played on the piano. Both scales are a major key's
+notes: the first keeps Rast's notes, the second flats Rast's 7th degree. In C Rast:
+
+| Chord type        | Sections            | First note           | Scales in C Rast                        |
+| ----------------- | ------------------- | -------------------- | --------------------------------------- |
+| quartal and sus4  | Hüseyni, Uşşak      | Rast's 2nd degree: D | D E F G A B C and D E F G A B♭ C        |
+| sus2              | Rast, Acemli Rast   | Rast's 1st degree: C | C D E F G A B and C D E F G A B♭ C      |
+
+The flat 7th moves the two altered shapes of section 4: with B♭, C F B♭ is perfect, F B♭ E has its upper fourth
+augmented and B♭ E A its lower one. So Uşşak's quartal chords over F, B♭ and C are B♭ sus♯4 / F, E sus4 ♭5 / B♭ and
+F sus4 / C, its sus4 chords on E, F and B♭ are E sus4 ♭5, F sus4 and B♭ sus♯4, and Acemli Rast's sus2 chords on E, A
+and B♭ are E sus♭2 ♭5, A sus♭2 and B♭ sus2.
+
+Each section plays the seven chords, then the first one again.
