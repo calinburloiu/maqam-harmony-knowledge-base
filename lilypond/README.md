@@ -31,8 +31,8 @@ Without a `\tempo`, a score plays at 96 quarter notes a minute. To set another o
 \score { \new Staff { \tempo 4 = 60 \omit Score.MetronomeMark a'4 bfui' csdi'' d'' } }
 ```
 
-Scores in one file play one after the other. A score with repeat signs is shown without a player for now: write the
-repeat out with `\unfoldRepeats`.
+Scores in one file play one after the other. A score with repeat signs is shown without a player for now. To
+play it, put `\unfoldRepeats` before the music, which prints the repeated part twice.
 
 ## Sound
 

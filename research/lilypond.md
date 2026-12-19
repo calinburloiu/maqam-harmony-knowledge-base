@@ -59,8 +59,9 @@ By default, LilyPond prints "♭5 sus4", "6 add9" and "9 add13". `lilypond/examp
 
 ## Playback
 
-The examples are for reading, so they have no `\midi` block. LilyPond's MIDI is also a poor fit for microtonal
-harmony: it bends a whole channel, so one microtonal note in a chord detunes the rest of its staff.
+The examples have no `\midi` block, because LilyPond's MIDI is a poor fit for microtonal harmony: it bends a whole
+channel, so one microtonal note in a chord detunes the rest of its staff. The website plays them in another way: see
+[Writing played scores](../lilypond/README.md).
 
 ## Traps
 

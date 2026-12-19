@@ -1,13 +1,10 @@
 # Score widget: a player for web pages
 
-**Status:** design, not built. Researched on 19 December 2026. Needs the [shared core](score-core.md), which makes its
-data.
+**Status:** built on 19 December 2026, in `lilypond/score-player.js`. It needs the [shared core](score-core.md), which
+makes its data. To use it, see [Writing played scores](../lilypond/README.md).
 
 The widget shows a score with a play button and a slider. Notes are colored while they sound, and a click on a note
 moves the slider to it. A page can hold several, each with its own data.
-
-**Conclusion:** it is feasible, and simpler than the video. A throwaway prototype of about 70 lines of JavaScript, with
-no libraries, did all of this in Chrome with two different Sagittal scores on one page.
 
 ## Use
 
@@ -23,7 +20,9 @@ in `score.json` are relative to that file, so a folder can be moved as a whole.
 
 Anything inside the tag shows when the script does not run, for example an image of the score and a plain audio player.
 
-This needs a web page. Markdown on GitHub does not run scripts, so the notes there keep their plain SVGs.
+This needs a web page. Markdown on GitHub does not run scripts, so the notes there keep their plain SVGs. On the website,
+`_plugins/scores.rb` puts players in their place. The site is made with Jekyll and built by GitHub Actions, because
+GitHub's own Jekyll build allows no custom plugins.
 
 ## Behavior
 
@@ -70,34 +69,19 @@ image for screen readers, with the title as its description.
 ## Files
 
 `lilypond/score-player.js`, with no libraries and no build step. The data folder is described in
-[the core](score-core.md#input-and-output). The prototype's data, without audio, was 14 to 20 KB for each score.
-
-## Build plan
-
-1. **Player:** load, play, slider, colors, click on notes. *Done when* automatic tests in a browser, with two widgets on
-   one page, show that a click on every note head goes to the right time and colors the right note, and that playing
-   colors each note within 50 ms.
-2. **Long scores:** following the music, loading on approach, errors.
-3. **Browsers:** check Safari on a Mac and an iPhone, Firefox, and Chrome on Android by hand.
+[the core](score-core.md#input-and-output).
 
 ## Open questions
 
 Each has a default, so nothing waits for it:
 
-- Where is the web page hosted, and is it made with a site generator? Default: any static host with range requests.
 - Should a click also start playing? Default: no, it only moves the slider.
 - Dark pages? Default: the score is always black on white.
 - Playing at a slower speed, or repeating a passage, would help with practice. Default: not in the first version.
 
 ## What was tested
 
-In Chrome, with two widgets on one page. Their data came from a test script, not from a real performance.
+In Chrome, by `lilypond/tests/test_player.py`, with several players on one page: a click on every note head, colors within
+50 ms of the sound, one player at a time, the slider by keyboard, a missing file, and the width of a phone.
 
-| Claim | Evidence |
-| --- | --- |
-| A click on a note moves to it | 32 of 32 note heads went to the right time and colored the right note, ties and an unplayed note included |
-| Colors follow the sound | All 11 notes of a piece were colored 11 to 29 ms after their start |
-| Widgets are independent | Each kept its own position and colors, and starting the second paused the first |
-| It fits a phone | At 390 pixels wide, the score and the controls were complete and readable |
-
-Not tested: other browsers, real phones, long scores, scrolling, the keyboard, and the light loading for many widgets.
+Not tested: Safari, Firefox and real phones, and long scores that scroll inside the player.

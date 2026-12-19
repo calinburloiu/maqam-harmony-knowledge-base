@@ -71,3 +71,7 @@ def test_unplayable_scores_are_still_drawn(music, tmp_path):
     with pytest.raises(Unplayable) as problem:
         compile(tmp_path, rf"\score {{ \new Staff {{ {music} }} }}")
     assert "<svg" in problem.value.score.svgs[0]
+
+
+def test_unfolded_repeats_play(tmp_path):
+    assert len(compile(tmp_path, r"\score { \new Staff { \unfoldRepeats { \repeat volta 2 { c'4 d' } } } }").notes) == 4

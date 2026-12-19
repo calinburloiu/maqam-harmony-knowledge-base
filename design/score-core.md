@@ -1,6 +1,7 @@
 # Played scores: the shared core
 
-**Status:** design, not built. Researched on 19 December 2026 with LilyPond 2.26.0 and Ekmelily `7538232`.
+**Status:** built on 19 December 2026, in `lilypond/scoreplay/`. To use it, see
+[Writing played scores](../lilypond/README.md). This file explains why it works as it does.
 
 Two features show sheet music whose notes are colored while they sound:
 
@@ -10,27 +11,36 @@ Two features show sheet music whose notes are colored while they sound:
 Both need to know which shape is which note, and when it sounds. This core works that out once and writes it to a folder
 that both features read.
 
-**Conclusion:** it is feasible, for Sagittal too. Throwaway prototypes of both features worked on short microtonal
-examples. The hard part is here in the core: matching a live performance to the written notes. A prototype did that on
-simulated performances, by piano key alone, and found about 98% of the notes. Nothing has been tried on a real recording
-yet.
+The hard part is matching a live performance to the written notes, by piano key alone. On simulated performances it
+judges about 99% of the played notes correctly. **It has not been tried on a real recording yet.**
 
 ## Input and output
 
 | Input     | Requirement                                                                              |
 | --------- | ---------------------------------------------------------------------------------------- |
-| `NAME.ly` | A score in this repository's style, normally in Sagittal                                 |
-| MIDI file | A live performance, in MPE or MTS, with all hands in one stream                          |
-| Audio     | A high-quality rendition of that MIDI, so both have the same timing up to a fixed offset |
+| `NAME.ly` | A score in this repository's style, in any notation. It can hold several `\score` blocks. |
+| MIDI file | Optional: a live performance, in MPE or MTS, with all hands in one stream                |
+| Audio     | Optional: a rendition of that MIDI, with the same timing up to a fixed offset            |
 
-The output is a folder, `NAME.play/`:
+What is missing is made, so that every score plays:
 
-| File                        | What it is                                                  | Used by |
-| --------------------------- | ----------------------------------------------------------- | ------- |
-| `score.json`                | The timeline: when each note sounds                         | Both    |
-| `score.svg`                 | The whole score as one tall page, 150 mm wide               | Widget  |
-| `audio.m4a`                 | The audio as AAC, for browsers                              | Widget  |
-| `page-1.svg`, `page-2.svg`… | The score as 16:9 pages                                     | Video   |
+| Given          | Timing                                       | Sound                        |
+| -------------- | -------------------------------------------- | ---------------------------- |
+| only the score | the score's, which the tags give exactly     | synthesized from a new MIDI  |
+| MIDI and audio | the MIDI's, [matched](#matching) to the score | the audio                    |
+| MIDI           | the MIDI's, matched                          | synthesized from that MIDI   |
+| audio          | the score's: it was made from the MIDI here  | the audio                    |
+
+The output is a folder, `NAME.play/`, under `_scores/`, which git ignores:
+
+| File         | What it is                                                  |
+| ------------ | ----------------------------------------------------------- |
+| `score.json` | The timeline: when each note sounds                         |
+| `score.svg`  | The whole score as one tall page, cropped to the music      |
+| `audio.m4a`  | The audio as AAC, for browsers                              |
+| `score.mid`  | The MIDI, for example for a better synthesizer              |
+
+Videos use the same steps, but draw 16:9 pages and do not need the folder.
 
 ```json
 {
@@ -39,8 +49,8 @@ The output is a folder, `NAME.play/`:
   "svg": "score.svg",
   "audio": "audio.m4a",
   "notes": [
-    {"id": "n0", "start": 0.4, "end": 1.0},
-    {"id": "n1", "start": 1.03, "end": null}
+    {"id": "n0", "start": 0.4, "end": 1.0, "staff": "0"},
+    {"id": "n1", "start": 1.03, "end": null, "staff": "1"}
   ]
 }
 ```
@@ -53,21 +63,26 @@ The output is a folder, `NAME.play/`:
 - IDs come from the staff, voice, onset and pitch, not from the place on the page. So one timeline serves both layouts.
   This was tested: the same score had identical tags in both.
 
-Not goals: making audio or MIDI, and recordings that have no MIDI (see [Later](#later)).
+A score that cannot play yet, such as one with repeat signs, gets `"notes": []` and no audio. It is still shown.
+
+Not a goal: a live recording that has no MIDI (see [Later](#later)).
 
 ## Steps
 
-1. **Render** the score twice with LilyPond, as 16:9 pages and as one tall page, with the [tags below](#tags).
+1. **Render** the score with LilyPond, as one tall page or as 16:9 pages, with the [tags below](#tags).
 2. **Read the score** from the tags alone. Join tied heads into one *written note* with several heads.
-3. **Read the MIDI** into *played notes*: start, end and piano key. Tuning is ignored.
-4. **Match** written notes to played notes. Report what does not match.
+3. **Get the timing**: from the score's tempo, or by reading the MIDI and [matching](#matching) it.
+4. **Get the sound**: the given audio, with its offset, or a synthesized one.
 5. **Clean the SVGs.** Replace the tags with `data-note`, and turn the accidentals into [shapes](#no-fonts-needed).
-6. **Write** `score.json`, with the offset applied, and convert the audio.
+6. **Write** the folder or the video.
 
-The tall page uses `page-breaking = #ly:one-page-breaking`, which fits the height to the music.
+The tall page uses `page-breaking = #ly:one-page-breaking`, which fits the height to the music. It keeps the 190 mm lines
+of `example.ily`, so that a player looks like the SVG in the note. A narrower page was tried for phones, but it moved
+the last bar of eight-chord examples to a line of its own.
 
-Both renders turn point-and-click off with `#(ly:set-option 'point-and-click #f)`. Otherwise every note carries a link
-with the path of the score on the computer that rendered it.
+Point-and-click is off. Otherwise every note carries a link with the path of the score on the computer that rendered it.
+
+A folder is built again only when the score, a file it includes, a recording or the tool has changed.
 
 ## Are today's SVGs annotated?
 
@@ -79,56 +94,21 @@ property. So the core does its own render with that backend. The SVGs in the not
 
 ## Tags
 
-This include was tested on a piano staff with two voices on one staff, a unison, a tied note and Sagittal accidentals.
-It goes in `lilypond/tags.ily`, included only by the core.
-
-```lilypond source
-#(define (note-tags note)
-  (let ((ev (event-cause note)))
-   `((data-onset . ,(format #f "~a" (ly:moment-main (grob::when note))))
-     (data-length . ,(format #f "~a" (ly:moment-main (ly:event-property ev 'length))))
-     (data-step72 . ,(format #f "~a" (* 12 (ly:pitch-tones (ly:event-property ev 'pitch))))))))
-
-#(define (Note_tag_engraver context)
-  (let ((staff (ly:context-find context 'Staff)))
-   (define (where)
-    `((data-staff . ,(ly:context-id staff)) (data-voice . ,(ly:context-id context))))
-   (make-engraver
-    (acknowledgers
-     ((note-head-interface engraver grob source)
-      (ly:grob-set-property! grob 'output-attributes
-       (let ((w (where)))
-        ; a procedure, because the onset is not known yet
-        (lambda (g) `((class . "NoteHead") ,@w ,@(note-tags g))))))
-     ((tie-interface engraver grob source)
-      (ly:grob-set-property! grob 'output-attributes
-       (let ((w (where)))
-        (lambda (g)
-         (let ((l (ly:spanner-bound g LEFT)) (r (ly:spanner-bound g RIGHT)))
-          `((class . "Tie") ,@w ,@(note-tags l)
-            (data-to . ,(format #f "~a" (ly:moment-main (grob::when r))))))))))))))
-
-\layout {
-  \context { \Voice \consists #Note_tag_engraver }
-  \context { \Score
-    \override Accidental.output-attributes =
-      #(lambda (g) (let ((note (ly:grob-parent g Y)))
-         `((class . "Accidental")
-           ,@(filter (lambda (a) (not (eq? (car a) 'class)))
-                     (ly:grob-property note 'output-attributes))))) }
-}
-```
+`lilypond/tags.ily` tags every note head, tie and accidental. Only the core includes it, before the score.
 
 The result, for a B lowered by one step:
 
 ```xml
-<g class="Accidental" data-staff="right" data-voice="a" data-onset="1" data-length="1/2" data-step72="65">
+<g class="Accidental" data-score="0" data-staff="0" data-voice="1" data-onset="1" data-grace="0" data-length="1/2" data-step72="65">
 ```
 
 - `data-onset` and `data-length` are fractions of a whole note. `data-step72` counts from middle C, so it is also exact
   for ordinary piano notes, at 6 steps to the semitone.
-- Staves and voices need names in the score (`\new Staff = "right"`), or the tag is empty. `\chordExample` in
-  `lilypond/example.ily` must name its two staves.
+- `data-score` counts the scores of a file, since each starts again at onset 0. They play one after the other.
+- `data-grace` is negative for grace notes, which have the onset of the note after them. They sound just before it.
+- Staves without a name are numbered in the order in which they first sound.
+- A tie across a line break is drawn in two pieces, whose ends are not notes. Their tags come from the unbroken original.
+- Tempo changes and repeat signs are not shapes, so the include writes them to a separate file.
 - LilyPond draws glyphs in `currentColor`, so `style="color:#d1123f"` on the group colors everything in it.
 - Stems, flags and dots have no tags, so they stay black.
 
@@ -187,15 +167,15 @@ more than 30% of the written notes are unmatched, which means a wrong score or a
 15 random pieces for each case, each of about 600 notes on two staves, with chords, microtones, repeated notes and
 shared notes. The tempo drifts, hands are not together, some chords are rolled, and there are grace notes.
 
-| Performance                                   | Played notes matched correctly | Written notes unmatched |
-| --------------------------------------------- | ------------------------------ | ----------------------- |
-| Normal: 2% each of missed, wrong, extra notes | 98%                            | 2 to 4%                 |
-| Normal, 30% of microtones on the next key     | 96%                            | 2 to 5%                 |
-| Sloppy: 6% each of missed, wrong, extra notes | 94%                            | 5 to 10%                |
-| MIDI of a different piece                     | none is correct                | 64 to 79%               |
+| Performance                                   | Played notes judged correctly | Written notes unmatched | Wrong pairs |
+| --------------------------------------------- | ----------------------------- | ----------------------- | ----------- |
+| Normal: 2% each of missed, wrong, extra notes | 99%                           | 3%                      | 1%          |
+| Normal, 30% of microtones on the next key     | 99%                           | 3%                      | 1%          |
+| Sloppy: 6% each of missed, wrong, extra notes | 96%                           | 9%                      | 4%          |
+| MIDI of a different piece                     | always refused                |                         |             |
 
-Matching took about 0.1 s a piece. About 1% of the pairs were wrong in normal playing and 4% in sloppy playing. "Matched
-correctly" counts wrong keys as played notes, so it can never reach 100%.
+A wrong or extra note is judged correctly when it is matched to nothing. The simulation is in
+`lilypond/tests/simulation.py`.
 
 The simulation rests on assumptions about live playing, so a real performance can do worse. Two cases are not
 supported: going back to repeat a passage that is written once, and long improvised passages that are not in the score.
@@ -204,39 +184,42 @@ performed MIDI. It works with standard note numbers, which are the piano keys us
 
 ## Timing
 
-- Audio made from the MIDI can start later than it, by a plug-in's delay or silence at the start. The tool takes
-  `--offset SECONDS`, and by default estimates it by comparing the first sounds in the audio with the first MIDI notes.
-- All tempo changes come from the MIDI, so the score's tempo does not matter.
+- Audio made from the MIDI can start later than it, by a plug-in's delay or silence at the start. The first sound gives
+  a rough offset, and comparing all note starts of the first minute near it makes it exact, to 20 ms in tests. A line
+  `% play-offset: SECONDS` in the score, or `--offset`, overrides it.
+- With a performance, all tempo changes come from the MIDI. Otherwise they come from `\tempo`, or 96 quarter notes a
+  minute.
 - A note is colored until its key is released. The sustain pedal is ignored, or whole bars would stay colored.
 - Two notes that repeat at the same pitch need a visible gap between them: end the first 40 ms before the second starts.
 
-Repeats are drawn once but played twice. The first version supports only scores without repeat signs, and fails with a
-clear message when it finds one. `\unfoldRepeats` is the likely way to add them.
+Repeats are drawn once but played twice. Scores with repeat signs are shown without a player for now.
+`\unfoldRepeats` in the score writes the repeat out, and then it plays.
+
+## Sound
+
+Scores without a recording are written as MIDI and synthesized.
+
+- **MPE, because a chord needs different bends at once.** Each note goes to a channel with the right bend, and a channel
+  is bent again only when it has been silent longest, so that no ringing note slides. MTS octave tuning was not chosen:
+  it has one tuning for each pitch class and channel, in steps of a cent.
+- **The bend range is 2 semitones**, set in the MIDI. MPE's default of 48 moves in steps of 0.6 cents, this one in 0.02.
+- **The default synthesizer is FluidSynth** with a sampled piano. Every note was within 5 cents of its pitch when measured
+  in the sound. It also follows MTS, for performances tuned that way.
+- **FluidSynth keeps channel 10 for drums.** Without drums in the SoundFont its notes are silent, with only a warning.
+  `piano.sh` makes it an ordinary channel.
 
 ## Shape of the tool
 
-One Python script, `lilypond/play.py`, run with `uv` so that its packages (`mido`, `fonttools`, and `numpy` for the
-audio offset) need no setup. It uses LilyPond, Ekmelily and `ffmpeg`, and `rsvg-convert` for videos.
+`lilypond/play.py`, run with `uv` so that its Python packages need no setup. It uses LilyPond, Ekmelily, `ffmpeg` and a
+synthesizer, and `rsvg-convert` for videos.
 
 ```
-lilypond/play.py data  NAME.ly performance.mid audio.wav -o NAME.play    [--offset SECONDS] [--check]
-lilypond/play.py video NAME.play audio.wav -o NAME.mp4                   [--size 4k] [--color-by staff]
+lilypond/play.py build [NAME.ly…]        the folders for the website
+lilypond/play.py video NAME.ly -o NAME.mp4
+lilypond/play.py check NAME.ly           only match a performance and print the report
 ```
 
-`--check` only matches and prints the report. The widget needs no command: it reads the folder as it is.
-
-## Build plan
-
-1. **Tag, read and clean.** *Done when* the circles in `theory/quartal-harmony/` give the right notes, ties joined, in
-   both layouts, and the SVGs use no music font.
-2. **Read MIDI and match**, with `--check`. *Done when* the simulation above, rewritten as a test, gives similar
-   numbers, and a real performance in MPE and one in MTS match with only explainable gaps.
-3. **Write the folder**, with `--offset`, and later with offset detection.
-4. **The [widget](score-widget.md#build-plan)**, then **the [video](score-video.md#build-plan)**. They do not depend on
-   each other. The widget comes first because clicking notes and listening is also the quickest way to check the
-   matching.
-
-Step 2 carries the risk, so try it on a real file as early as possible.
+`lilypond/test.sh` runs the tests.
 
 ## Decisions and open questions
 
@@ -249,8 +232,9 @@ Answered by the user on 19 December 2026:
 - Videos go on web pages or into longer YouTube videos.
 - The widget is a second feature on the same core. A page can hold several, each with its own data.
 - The SVGs may use shapes instead of the font, and the font may also be included in the page.
+- Recordings can replace the generated MIDI and audio later. They go next to the score, with its name.
 
-Still needed to start: **one real performance**, as a MIDI file, its audio and its score.
+Still needed: **one real performance**, as a MIDI file, its audio and its score, to try the matching on.
 
 Still open, with a default so that nothing waits for it:
 
@@ -264,17 +248,10 @@ Still open, with a default so that nothing waits for it:
 
 ## What was tested
 
-| Claim | Evidence |
-| --- | --- |
-| Tags work for heads, ties and Sagittal accidentals | Plain SVG backend: all present. Cairo backend: none. |
-| Staff and voice names tell a unison apart | Two voices on D5 gave two different tags |
-| Both layouts name the notes alike | 23 of 23 tags were the same in one tall page and in two 16:9 pages |
-| Accidentals work without the font | No Bravura text left in the SVG, and they look right in Chrome |
-| Live playing can be matched by piano key | Simulated performances only, see [Simulation](#simulation) |
-| Tied notes follow one MIDI note | 13 heads matched 9 played notes |
+Automatic tests cover tags, ties, graces, tempo, both layouts, pitch in the sound, offsets, matching, and a simulated
+recording next to a score. They run on macOS and in GitHub Actions.
 
-Not tested: a real MIDI file or recording, MTS files, offset detection, repeats, and pieces longer than a few bars,
-except in the simulation.
+Not tested: a real performance, repeats, and pieces longer than a few lines, except in the simulation.
 
 ## References
 

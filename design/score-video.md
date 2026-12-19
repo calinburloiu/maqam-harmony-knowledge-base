@@ -1,10 +1,11 @@
 # Score video: an MP4 that colors notes as they play
 
-**Status:** design, not built. Researched on 19 December 2026 with ffmpeg 8.1.2. Needs the [shared core](score-core.md),
-which gives it the pages and the timeline.
+**Status:** built on 19 December 2026, in `lilypond/scoreplay/video.py`. It needs the [shared core](score-core.md), which
+gives it the pages and the timeline.
 
-A throwaway prototype made an MP4 from a Sagittal score, MIDI with uneven timing and pitch bends, and audio. The
-sounding notes were red, accidentals included.
+```
+lilypond/play.py video NAME.ly -o NAME.mp4   [--size 4k] [--color-by staff]
+```
 
 ## How it works
 
@@ -21,8 +22,8 @@ its reverb is not cut.
 
 ## Pages
 
-The pages are LilyPond's own, on 16:9 paper of 320 × 180 mm, with no cropping. This was tested: it gives one SVG per
-page, each with its tags. Show a page until the first note of the next page starts.
+The pages are LilyPond's own, on 16:9 paper of 240 × 135 mm. Larger paper made the notes too small. The music is centered,
+and short scores are enlarged up to 1.5 times, all pages alike. A page shows until the first note of the next one starts.
 
 Pages were chosen over a score that scrolls sideways because they keep whole phrases still, which suits harmony, and
 need one image per change instead of one per frame. Scrolling can be added later as a second layout.
@@ -30,8 +31,7 @@ need one image per change instead of one per frame. Scrolling can be added later
 ## Look
 
 - Sounding notes in one strong color, `#d1123f`. Everything else black on white.
-- Option `--color-by staff`, to tell melody from harmony. For this, the core adds the staff to each note in
-  `score.json`.
+- Option `--color-by staff`, to tell melody from harmony.
 - Chord symbols stay black in the first version.
 
 ## Output
@@ -49,12 +49,6 @@ Both were encoded from the prototype: 7 seconds of video took 0.7 s and 1.8 s, a
 
 Videos are large, and the audio comes from elsewhere, so neither goes in git.
 
-## Build plan
-
-1. **Draw and encode.** *Done when* a test finds each color change in the video within one frame of its time in
-   `score.json`.
-2. **Options:** `--size 4k` and `--color-by staff`.
-
 ## Alternatives considered
 
 | Tool | Why not |
@@ -69,10 +63,6 @@ Project states were checked on 19 December 2026. The tools were judged from thei
 
 ## What was tested
 
-| Claim | Evidence |
-| --- | --- |
-| Colors follow uneven timing | Changes found in the finished video, all within about 35 ms of the MIDI, at 30 frames per second |
-| Pages split correctly | A two-page score gave two SVGs with the right notes in each |
-| 60 frames per second and 4K work | Both encoded from the prototype |
+`lilypond/tests/test_build.py` finds every color change in a finished video within one frame of its time.
 
-Not tested: turning pages in a video, and pieces longer than a few bars.
+Not tested: turning pages in a video, and pieces longer than a few lines.
