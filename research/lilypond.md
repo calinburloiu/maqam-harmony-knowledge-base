@@ -33,7 +33,7 @@ To look at an SVG as an agent, convert it first: `rsvg-convert file.svg -o file.
 
 A minimal example, for a file in `theory/NOTE/`:
 
-```lilypond
+```lilypond source
 \version "2.26.0"
 \include "../../lilypond/example.ily"
 \title "Two chords"

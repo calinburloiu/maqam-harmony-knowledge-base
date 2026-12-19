@@ -8,7 +8,7 @@ Tested with LilyPond 2.26.0. See [LilyPond in general](lilypond.md) for renderin
 
 ## Example
 
-```lilypond
+```lilypond source
 \version "2.26.0"
 \include "turkish-makam.ly"
 \score { \new Staff { \key g \rast g'4 a' bfc' c'' d'' e'' fb'' g'' } }

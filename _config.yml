@@ -1,0 +1,35 @@
+title: Maqam harmony
+description: Notes on harmony for Ottoman, Turkish and Arabic modal music, with scores that play.
+url: https://calinburloiu.github.io
+baseurl: /maqam-harmony-knowledge-base
+repository: calinburloiu/maqam-harmony-knowledge-base
+
+theme: just-the-docs
+markdown: GitHub # _plugins/github_markdown.rb
+aux_links:
+  GitHub: https://github.com/calinburloiu/maqam-harmony-knowledge-base
+
+# Folders that become sections of the menu: see _plugins/sections.rb.
+sections:
+  theory: Theory
+  research: Research
+  design: Design
+
+defaults:
+  - scope: { path: "" }
+    values:
+      layout: default
+  - scope: { path: README.md }
+    values: { title: Home, nav_order: 1 }
+  - scope: { path: lilypond/README.md }
+    values: { title: Writing played scores, nav_order: 9 }
+
+titles_from_headings: { strip_title: false }
+readme_index: { with_frontmatter: true }
+
+# The theme's stylesheets use functions that Sass plans to remove; the warnings say nothing about this repository.
+sass: { quiet_deps: true, silence_deprecations: [import, global-builtin, color-functions, if-function] }
+
+# The scores are built by _plugins/scores.rb. Their folder must be excluded, or `jekyll serve` would rebuild forever.
+exclude: [_scores, vendor, Gemfile, Gemfile.lock, CLAUDE.md, lilypond/scoreplay, lilypond/tests, lilypond/synths,
+          lilypond/play.py, lilypond/render.sh, lilypond/setup.sh]

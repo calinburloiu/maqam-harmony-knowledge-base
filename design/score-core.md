@@ -82,7 +82,7 @@ property. So the core does its own render with that backend. The SVGs in the not
 This include was tested on a piano staff with two voices on one staff, a unison, a tied note and Sagittal accidentals.
 It goes in `lilypond/tags.ily`, included only by the core.
 
-```lilypond
+```lilypond source
 #(define (note-tags note)
   (let ((ev (event-cause note)))
    `((data-onset . ,(format #f "~a" (ly:moment-main (grob::when note))))

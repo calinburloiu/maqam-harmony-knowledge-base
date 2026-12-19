@@ -1,0 +1,106 @@
+# Builds the website with its scores, sounds included, and publishes it. See lilypond/README.md#website.
+name: Website
+
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+
+permissions: { contents: read }
+
+env:
+  LILYPOND_VERSION: 2.26.0
+  BRAVURA_VERSION: bravura-1.482
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with: { lfs: true } # for recordings, once there are any
+
+      - uses: ruby/setup-ruby@v1
+        with: { bundler-cache: true }
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Cache LilyPond, Ekmelily, Bravura and the SoundFont
+        id: tools
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/lilypond
+            ~/ekmelily
+            ~/.local/share/fonts
+            ~/.cache/maqam-scores
+          key: tools-${{ env.LILYPOND_VERSION }}-${{ env.BRAVURA_VERSION }}-${{ hashFiles('lilypond/setup.sh') }}
+
+      - name: Install FluidSynth, ffmpeg and rsvg-convert
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends fluidsynth ffmpeg librsvg2-bin
+
+      - name: Install LilyPond and Bravura
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/lilypond ~/.local/share/fonts
+          curl -fsSL --retry 3 "https://gitlab.com/lilypond/lilypond/-/releases/v$LILYPOND_VERSION/downloads/lilypond-$LILYPOND_VERSION-linux-x86_64.tar.gz" |
+            tar -xz -C ~/lilypond --strip-components=1
+          curl -fsSL --retry 3 -o ~/.local/share/fonts/Bravura.otf \
+            "https://raw.githubusercontent.com/steinbergmedia/bravura/$BRAVURA_VERSION/redist/otf/Bravura.otf"
+
+      - name: Install the rest
+        run: |
+          echo "$HOME/lilypond/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/lilypond/bin:$PATH"
+          fc-cache -f
+          lilypond/setup.sh
+
+      # Scores that have not changed are not built again.
+      - uses: actions/cache@v6
+        with:
+          path: _scores
+          key: scores-${{ github.sha }}
+          restore-keys: scores-
+
+      - name: Build the website
+        run: bundle exec jekyll build --trace
+
+      - uses: actions/upload-pages-artifact@v5
+
+  test:
+    runs-on: ubuntu-24.04
+    needs: build # for its cache of tools
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/lilypond
+            ~/ekmelily
+            ~/.local/share/fonts
+            ~/.cache/maqam-scores
+          key: tools-${{ env.LILYPOND_VERSION }}-${{ env.BRAVURA_VERSION }}-${{ hashFiles('lilypond/setup.sh') }}
+          fail-on-cache-miss: true
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends fluidsynth ffmpeg librsvg2-bin
+          fc-cache -f
+          echo "$HOME/lilypond/bin" >> "$GITHUB_PATH"
+      - run: lilypond/test.sh
+        env: { JOBS: 4 }
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions: { pages: write, id-token: write }
+    concurrency: { group: pages }
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
