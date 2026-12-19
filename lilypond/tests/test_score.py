@@ -1,8 +1,10 @@
 import re
+import sys
+from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction
 
 import pytest
-from scoreplay import LILYPOND_DIR, REPO, Unplayable
+from scoreplay import LILYPOND_DIR, REPO, Unplayable, score as reading
 from scoreplay.score import LEAD_IN, SCORE_GAP, read
 
 CIRCLES = sorted((REPO / "theory/quartal-harmony").glob("circles-*.ly"))
@@ -28,6 +30,8 @@ def test_circles(source, tmp_path):
     tied = [n for n in score.notes if n.length > 1]
     assert sum(n.length - 1 for n in tied) == ties
     assert {n.score for n in score.notes} == {0, 1}
+    starts = sorted({n.start for n in score.notes})
+    assert starts[1] - starts[0] == pytest.approx(60 / 48), "the tempo of \\chordExample"
 
 
 @pytest.mark.parametrize("source", CIRCLES + OTHERS, ids=lambda p: p.stem)
@@ -92,3 +96,19 @@ def test_unplayable_scores_are_still_drawn(music, tmp_path):
 
 def test_unfolded_repeats_play(tmp_path):
     assert len(compile(tmp_path, r"\score { \new Staff { \unfoldRepeats { \repeat volta 2 { c'4 d' } } } }").notes) == 4
+
+
+def test_threads_can_share_the_music_font():
+    """Without the lock, nearly every drawing fails when Python switches threads this often."""
+    signs, usual = "\ue30b\ue262\ue260\ue30a\ue302\ue303", sys.getswitchinterval()
+    right = [reading._outline(sign, 10) for sign in signs]
+    sys.setswitchinterval(1e-6)
+    try:
+        for _ in range(5):
+            reading._bravura.cache_clear()
+            reading._outline.cache_clear()
+            reading._bravura()  # opened, but not read yet
+            with ThreadPoolExecutor(len(signs)) as pool:
+                assert list(pool.map(lambda sign: reading._outline(sign, 10), signs)) == right
+    finally:
+        sys.setswitchinterval(usual)

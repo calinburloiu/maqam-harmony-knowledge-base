@@ -4,6 +4,7 @@ import os
 import re
 import shutil
 import subprocess
+import threading
 from dataclasses import dataclass, field
 from fractions import Fraction
 from functools import cache
@@ -267,20 +268,25 @@ def _bravura():
     return TTFont(files[0])
 
 
+# Scores are built in threads, and fontTools loads a font bit by bit while it is used.
+_FONT_IN_USE = threading.Lock()
+
+
 @cache
 def _outline(text: str, size: float) -> str:
     """A text in Bravura as a shape, so that a reader needs no music font."""
     from fontTools.pens.svgPathPen import SVGPathPen
     from fontTools.pens.transformPen import TransformPen
 
-    font = _bravura()
-    glyphs, names, scale = font.getGlyphSet(), font.getBestCmap(), size / font["head"].unitsPerEm
-    pen, x = SVGPathPen(glyphs, ntos=lambda n: f"{n:.4f}".rstrip("0").rstrip(".")), 0.0
-    for character in text:
-        glyph = glyphs[names[ord(character)]]
-        glyph.draw(TransformPen(pen, (scale, 0, 0, -scale, x, 0)))
-        x += glyph.width * scale
-    return f'<path d="{pen.getCommands()}" fill="currentColor"/>'
+    with _FONT_IN_USE:
+        font = _bravura()
+        glyphs, names, scale = font.getGlyphSet(), font.getBestCmap(), size / font["head"].unitsPerEm
+        pen, x = SVGPathPen(glyphs, ntos=lambda n: f"{n:.4f}".rstrip("0").rstrip(".")), 0.0
+        for character in text:
+            glyph = glyphs[names[ord(character)]]
+            glyph.draw(TransformPen(pen, (scale, 0, 0, -scale, x, 0)))
+            x += glyph.width * scale
+        return f'<path d="{pen.getCommands()}" fill="currentColor"/>'
 
 
 def require(*programs: str):
