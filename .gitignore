@@ -1,0 +1,11 @@
+# Built by lilypond/play.py and Jekyll
+_scores/
+_site/
+.jekyll-cache/
+.jekyll-metadata
+vendor/
+.bundle/
+*.mp4
+__pycache__/
+.pytest_cache/
+.DS_Store
