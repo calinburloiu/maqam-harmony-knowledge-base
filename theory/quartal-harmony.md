@@ -9,8 +9,8 @@ Conventions:
 - Notes use scientific pitch notation: C4 is middle C (MIDI 60).
 - Chords use standard jazz chord symbols. Quartal chords get no new symbol: each sonority, a shape over a bass, is
   written with the standard symbol of the chord it forms, so anyone who reads chord symbols can read it.
-- Examples are in mixed Sagittal notation for 72-EDO. A note without an arrow is an ordinary piano note, and all the
-  examples here are: the note describes harmony as played on the piano.
+- Examples are in mixed Sagittal notation for 72-EDO. A note without an arrow is an ordinary piano note. This
+  note describes harmony as played on the piano, so only the last example in section 6 has arrows.
 
 ## 1. The three-note quartal shape
 
@@ -139,8 +139,8 @@ each voice moving to the nearest note of the next shape in close position:
 In circles of 2nds and 7ths, the two choices move the voices about as far, and mixing them keeps the hand in one
 register. In circles of 4ths and 5ths, the hand drifts up or down, respectively.
 
-The six circles with quartal chords in C major, starting and ending on the D quartal chord. Ties mark the shared notes.
-The circles of 2nds and 7ths mix the two choices and end in the register where they began.
+The six circles with quartal chords in C major, starting and ending on the D quartal chord. The circles of 2nds and
+7ths mix the two choices and end in the register where they began.
 
 ![Circles of 2nds and 7ths](quartal-harmony/circles-2nds-7ths.svg)
 
@@ -170,6 +170,20 @@ augmented and B♭ E A its lower one. So Uşşak's quartal chords over F, B♭ a
 F sus4 / C, its sus4 chords on E, F and B♭ are E sus4 ♭5, F sus4 and B♭ sus♯4, and Acemli Rast's sus2 chords on E, A
 and B♭ are E sus♭2 ♭5, A sus♭2 and B♭ sus2.
 
-![Uşşak's quartal chords and Acemli Rast's sus2 chords, in C Rast, in scale order](quartal-harmony/flat-seventh.svg)
+In both makams, E is lower than on the piano. It is usually [written one step
+down](../guides/turkish-makam.md#key-signatures), and players of Uşşak [take it lower
+still](../guides/turkish-makam.md#written-pitch-and-played-pitch). One step would make E–A 517 cents, a wolf interval:
+close to a perfect fourth, but out of tune. So the example below writes and plays E a quarter tone down, `E\!/`. That
+changes the three shapes with E, and one chord on each shape in both rows:
+
+| Shape       | Its fourths, in cents | Uşşak's quartal chord     | Acemli Rast's sus2 chord |
+| ----------- | --------------------- | ------------------------- | ------------------------ |
+| `E\!/` A D  | 550, 500              | `A sus4 \!/5 / E\!/`      | `D sus\!/2`              |
+| F B♭ `E\!/` | 500, 550              | `B♭ sus#\!/4 / F`         | `E\!/ sus\!/2 \!/5`      |
+| B♭ `E\!/` A | 550, 550              | `E\!/ sus#\!/4 \!/5 / B♭` | `A sus♭2 \!/5`           |
+
+Every fourth with E is now 550 cents, halfway between a perfect and an augmented one.
+
+![Uşşak's quartal chords and Acemli Rast's sus2 chords with E a quarter tone down, in C Rast, in scale order](quartal-harmony/flat-seventh.svg)
 
 Each section plays the seven chords, then the first one again.
