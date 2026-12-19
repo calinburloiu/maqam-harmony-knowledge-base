@@ -9,6 +9,8 @@ Conventions:
 - Notes use scientific pitch notation: C4 is middle C (MIDI 60).
 - Chords use standard jazz chord symbols. Quartal chords get no new symbol: each sonority, a shape over a bass, is
   written with the standard symbol of the chord it forms, so anyone who reads chord symbols can read it.
+- Examples are in mixed Sagittal notation for 72-EDO. A note without an arrow is an ordinary piano note, and all the
+  examples here are: the note describes harmony as played on the piano.
 
 ## 1. The three-note quartal shape
 
@@ -37,6 +39,8 @@ Two augmented fourths, such as F B E♯, span an augmented 7th, which sounds as 
 bottom one, so it is not a three-note shape. A diminished fourth sounds as a major third, which makes the stack
 tertian. Neither belongs here.
 
+![The D shape in its three positions, then a perfect shape and the two altered shapes](quartal-harmony/shapes.svg)
+
 ## 2. A shape over a bass makes a chord
 
 One shape gives different chords over different bass notes. Some examples with a bass that is **not** one of the
@@ -48,6 +52,8 @@ shape's notes:
 | D G C (perfect)     | A    | Am11 (Am7 with an 11th)  | C m3, G m7, D P11 (no 5th, no 9th)    |
 | E♭ A D (lower A4)   | C    | Cm6/9                    | E♭ m3, A M6, D M9 (no 5th)            |
 | E♭ A D (lower A4)   | F    | F13                      | A M3, E♭ m7, D M13 (no 5th, no 9th)   |
+
+![B♭6/9, Am11, Cm6/9 and F13, each a quartal shape over a bass](quartal-harmony/other-basses.svg)
 
 Over F, E♭ A D gives the 3rd, 7th and 13th: the core of a dominant 13th chord, F13, which may leave out the 5th and the
 9th.
@@ -81,6 +87,8 @@ An altered shape gives altered versions of the same three chord types:
 | Lower fourth aug.: F B E   | B sus4 ♭5 / F (P1 A4 M7)               | B sus4 ♭5 (P1 P4 d5)               | E sus♭2 (P1 m2 P5)              |
 | Upper fourth aug.: F B♭ E  | B♭ sus♯4 / F (P1 P4 M7)                | B♭ sus♯4 (P1 A4 P5)                | E sus♭2 ♭5 (P1 m2 d5)           |
 
+![The perfect shape and the two altered shapes, each over its lowest, middle and top note](quartal-harmony/doubled-basses.svg)
+
 ## 4. Quartal shapes in a major key
 
 Stack two of the key's fourths on each degree of a major scale. The scale has one tritone, between degrees 4 and 7 (F
@@ -101,6 +109,8 @@ The three chord types on each degree of C major, with the degree as the bass:
 | G (5) | C sus4 / G (G C F)      | G sus4 (G C D)          | G sus2 (G A D)             |
 | A (6) | D sus4 / A (A D G)      | A sus4 (A D E)          | A sus2 (A B E)             |
 | B (7) | E sus4 / B (B E A)      | B sus4 ♭5 (B E F)       | B sus♭2 ♭5 (B C F)         |
+
+![The quartal, sus4 and sus2 chords on each degree of C major](quartal-harmony/major-key.svg)
 
 On one bass the three chord types use three different shapes: the quartal chord on a degree uses the shape on that
 degree, the sus4 chord the shape on its 5th, and the sus2 chord the shape on its 2nd. Each altered shape therefore
@@ -129,6 +139,15 @@ each voice moving to the nearest note of the next shape in close position:
 In circles of 2nds and 7ths, the two choices move the voices about as far, and mixing them keeps the hand in one
 register. In circles of 4ths and 5ths, the hand drifts up or down, respectively.
 
+The six circles with quartal chords in C major, starting and ending on the D quartal chord. Ties mark the shared notes.
+The circles of 2nds and 7ths mix the two choices and end in the register where they began.
+
+![Circles of 2nds and 7ths](quartal-harmony/circles-2nds-7ths.svg)
+
+![Circles of 3rds and 6ths](quartal-harmony/circles-3rds-6ths.svg)
+
+![Circles of 4ths and 5ths](quartal-harmony/circles-4ths-5ths.svg)
+
 This mirrors triads. Triads, stacked in thirds, share two notes in circles of 3rds and 6ths. Quartal shapes, stacked in
 fourths, share two notes in circles of 4ths and 5ths.
 
@@ -150,5 +169,7 @@ The flat 7th moves the two altered shapes of section 4: with B♭, C F B♭ is p
 augmented and B♭ E A its lower one. So Uşşak's quartal chords over F, B♭ and C are B♭ sus♯4 / F, E sus4 ♭5 / B♭ and
 F sus4 / C, its sus4 chords on E, F and B♭ are E sus4 ♭5, F sus4 and B♭ sus♯4, and Acemli Rast's sus2 chords on E, A
 and B♭ are E sus♭2 ♭5, A sus♭2 and B♭ sus2.
+
+![Uşşak's quartal chords and Acemli Rast's sus2 chords, in C Rast, in scale order](quartal-harmony/flat-seventh.svg)
 
 Each section plays the seven chords, then the first one again.
