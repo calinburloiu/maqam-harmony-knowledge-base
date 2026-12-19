@@ -286,4 +286,4 @@ def _outline(text: str, size: float) -> str:
 def require(*programs: str):
     for program in programs:
         if not shutil.which(program):
-            raise PlayError(f"{program} not found; see lilypond/README.md for the setup")
+            raise PlayError(f"{program} not found; see the setup in guides/sheet-music.md")

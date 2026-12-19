@@ -1,10 +1,10 @@
 # Turkish makam notation in LilyPond
 
-**Finding:** LilyPond supports Turkish makam notation without an add-on. Its file `turkish-makam.ly` has the
-Arel-Ezgi-Uzdilek (AEU) accidentals and about 200 predefined makam key signatures. In this repository, use it only to
-illustrate Turkish notation, and only for melodies: the default is [72-EDO Sagittal](sagittal-72-edo.md).
+Use Turkish notation only to illustrate it, and only for melodies: the default is [72-EDO
+Sagittal](sagittal-72-edo.md). Start with [Writing sheet music](sheet-music.md).
 
-Tested with LilyPond 2.26.0. See [LilyPond in general](lilypond.md) for rendering.
+LilyPond supports it without an add-on. Its file `turkish-makam.ly` has the Arel-Ezgi-Uzdilek (AEU) accidentals and
+about 200 predefined makam key signatures. Tested with LilyPond 2.26.0.
 
 ## Example
 
@@ -14,7 +14,7 @@ Tested with LilyPond 2.26.0. See [LilyPond in general](lilypond.md) for renderin
 \score { \new Staff { \key g \rast g'4 a' bfc' c'' d'' e'' fb'' g'' } }
 ```
 
-Do not name your own file `turkish-makam.ly` or `makam.ly`: see the traps in [LilyPond in general](lilypond.md#traps).
+Do not name your own file `turkish-makam.ly` or `makam.ly`: see [Traps](sheet-music.md#traps).
 
 ## Note names
 

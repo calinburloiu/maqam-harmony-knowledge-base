@@ -14,8 +14,9 @@ click a note to move to it. For example, a made-up phrase in Hicaz on A:
 ## Contents
 
 - **Theory:** [Quartal harmony](theory/quartal-harmony.md).
-- **Research:** notation with LilyPond, for [Turkish makam](research/turkish-makam.md),
-  [Arabic maqam](research/arabic-maqam.md) and [72-EDO in mixed Sagittal](research/sagittal-72-edo.md).
-- **Scores that play:** [how to write them](lilypond/README.md), and [their design](design/score-core.md).
+- **Guides:** start with [Writing sheet music](guides/sheet-music.md), for people and agents. The notations are
+  [72-EDO in mixed Sagittal](guides/sagittal-72-edo.md), [Turkish makam](guides/turkish-makam.md) and
+  [Arabic maqam](guides/arabic-maqam.md).
+- **Scores that play:** [sound, recordings and video](lilypond/README.md), and [their design](design/score-core.md).
 
 To build the website, see [Website](lilypond/README.md#website).

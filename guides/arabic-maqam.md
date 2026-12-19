@@ -1,11 +1,11 @@
 # Arabic maqam notation in LilyPond
 
-**Finding:** LilyPond supports Arabic notation without an add-on. Its file `hel-arabic.ly` gives the half-flat drawn
-as a slashed flat, and key signatures for the common maqamat. Pitches are rounded to quarter tones (24 to the octave),
-as in modern Arabic scores. In this repository, use it only to illustrate Arabic notation, and only for melodies: the
-default is [72-EDO Sagittal](sagittal-72-edo.md).
+Use Arabic notation only to illustrate it, and only for melodies: the default is [72-EDO
+Sagittal](sagittal-72-edo.md). Start with [Writing sheet music](sheet-music.md).
 
-Tested with LilyPond 2.26.0. See [LilyPond in general](lilypond.md) for rendering.
+LilyPond supports it without an add-on. Its file `hel-arabic.ly` gives the half-flat drawn as a slashed flat, and key
+signatures for the common maqamat. Pitches are rounded to quarter tones (24 to the octave), as in modern Arabic scores.
+Tested with LilyPond 2.26.0.
 
 ## Example
 
@@ -71,7 +71,7 @@ Say which system a score uses, and do not mix the two in one score.
 
 Ekmelily's `ekmel-arabic.ily` draws the dedicated Arabic symbols of the SMuFL standard, with the Bravura font. It was
 tested and works, with `\language "arabic"` names, but it looks almost the same and needs the add-on. Use it only if a
-score must match other SMuFL software. Setup is in [72-EDO Sagittal](sagittal-72-edo.md#setup).
+score must match other SMuFL software. See the [setup](sheet-music.md#setup).
 
 ## Demo
 

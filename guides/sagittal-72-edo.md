@@ -1,26 +1,28 @@
 # 72-EDO in mixed Sagittal with LilyPond
 
-**Finding:** LilyPond has no Sagittal notation of its own, but the free add-on Ekmelily draws 72-EDO in mixed Sagittal
-with the Bravura font. Its note names are awkward, so this repository has its own, which count steps with Roman
-numerals: `bdi` is "B down i". They are defined in [`lilypond/steps72.ily`](../lilypond/steps72.ily).
+The default notation of this repository, and the only one for harmony. Start with [Writing sheet
+music](sheet-music.md), which has the setup and the conventions; this guide has every note name.
+
+LilyPond has no Sagittal notation of its own, but the free add-on Ekmelily draws 72-EDO in mixed Sagittal with the
+Bravura font. Its note names are awkward, so this repository has its own, which count steps with Roman numerals: `bdi`
+is "B down i". They are defined in [`lilypond/steps72.ily`](../lilypond/steps72.ily).
 
 72-EDO divides the octave into 72 equal steps. One step is 1/12 tone, 16.7 cents, and six steps are a semitone. *Mixed*
 Sagittal (also called Evo) keeps the ordinary ♯ and ♭ and adds small arrows to them.
 
-Tested with LilyPond 2.26.0, Ekmelily at commit `7538232` (13 December 2026) and Bravura 1.450. See
-[LilyPond in general](lilypond.md) for rendering.
+Tested with LilyPond 2.26.0, Ekmelily at commit `7538232` (13 December 2026) and Bravura 1.450.
 
-## Setup
+## What it needs
 
-1. Get Ekmelily: `git clone https://github.com/tr-igem/ekmelily ~/ekmelily`. It is licensed under the GPL, and is not
-   copied into this repository.
-2. Install the [Bravura](https://github.com/steinbergmedia/bravura) font, the reference font of the SMuFL standard. It is
-   required: `steps72.ily` selects it in place of Ekmelily's default, Ekmelos. Only rendering needs it, not viewing the SVGs.
-3. Include `lilypond/example.ily`, which adds this repository's layout and chord symbols to `steps72.ily`, and render
-   with [`lilypond/render.sh`](lilypond.md#rendering). If Ekmelily is not in `~/ekmelily`, set `EKMELILY` to its
-   folder.
+The [setup](sheet-music.md#setup) covers both:
 
-For example, the Hicaz tetrachord, in a file in `theory/NOTE/`:
+- [Ekmelily](https://github.com/tr-igem/ekmelily), in `~/ekmelily` or the folder in `EKMELILY`. It is licensed under the
+  GPL, and is not copied into this repository.
+- The [Bravura](https://github.com/steinbergmedia/bravura) font, the reference font of the SMuFL standard. `steps72.ily`
+  selects it in place of Ekmelily's default, Ekmelos. Only rendering needs it, not viewing the SVGs.
+
+`lilypond/example.ily` adds this repository's layout and chord symbols to `steps72.ily`. For example, the Hicaz
+tetrachord, in a file in `theory/NOTE/`:
 
 ```lilypond
 \version "2.26.0"
@@ -53,6 +55,7 @@ For example, the Hicaz tetrachord, in a file in `theory/NOTE/`:
 
 - The symbols are in the usual ASCII shorthand. `sdiii` and `fuiii` are the same pitches as `uiii` and `diii`, written
   from the sharp or flat: `#\!/` and `b/|\`.
+- Quarter tones are always written with the arrow down here: `diii` and `sdiii`, not `fuiii` and `uiii`.
 - ASCII puts the sharp or flat first. On the staff it comes last, next to the note head.
 - `ss` and `ff` are the plain double sharp and double flat. Nothing beyond 9 steps has a name except those two.
 
@@ -76,13 +79,11 @@ The names are private to this repository: anyone else needs `steps72.ily` to com
 - **Turkish pitches in performance.** The koma flat and bakiye signs map to `di`, `fui` and `sdi`, with the same
   rounding as LilyPond's Turkish file. The lower B of Uşşak, 3 commas flat in two measured taksims (see [Turkish
   makam](turkish-makam.md#written-pitch-and-played-pitch)), is about 4 steps down: `bfuii`.
-- **Pure harmonics.** On C, the harmonics 4:5:6:7:9:11 are `c edi g bfdii d fuiii`, each within 4 cents of pure.
+- **Pure harmonics.** On C, the harmonics 4:5:6:7:9:11 are `c edi g bfdii d fsdiii`, each within 4 cents of pure.
 - **Quartal shapes in true Rast.** With E and B a koma flat, the fourth E–A becomes one step wider than perfect, and B–E
-  stays perfect because both notes move together.
+  stays perfect because both notes move together. The wide one is a wolf interval, so [harmony uses a quarter
+  tone](sheet-music.md#microtones) instead.
 - **Arabic half-flats** are exactly 3 steps: `ediii`.
-
-This is the default notation of this repository, and the only one for harmony. Turkish and Arabic notation are for
-illustration, and only for melodies.
 
 ## Known problem
 

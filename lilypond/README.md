@@ -1,27 +1,10 @@
-# Writing played scores
+# Playing scores
 
 On the website, every score gets a player that colors the notes while they sound. GitHub shows the same files as plain
 images or code. Nothing generated needs to be committed, except the SVGs that GitHub shows.
 
-## In a note
-
-**A score in its own file.** Write `NAME.ly` in a folder named after the note, render it with `lilypond/render.sh`, and
-link the SVG as an image. It becomes a player because `NAME.ly` is next to it:
-
-```markdown
-![The D shape in its three positions](quartal-harmony/shapes.svg)
-```
-
-**A short score in the text.** A `lilypond score` block becomes a player too. `example.ily` is included for you,
-unless the block has its own `\version`:
-
-````markdown
-```lilypond score
-\score { \new Staff { a'4 bfui' csdi'' d'' } }
-```
-````
-
-A plain `lilypond` block shows the code. GitHub shows both kinds as code, because it cannot draw the notes.
+To write a score and put it in a note, see [Writing sheet music](../guides/sheet-music.md). This page is about how it
+sounds, about videos, and about the website.
 
 ## Tempo
 
@@ -70,19 +53,10 @@ lilypond/play.py video NAME.ly -o NAME.mp4   [--size 4k] [--color-by staff]
 
 It uses the same timing and sound as the player. Videos are ignored by git.
 
-## Setup
+## Setup and tests
 
-```
-brew install lilypond ffmpeg fluid-synth librsvg uv
-lilypond/setup.sh
-```
-
-`setup.sh` downloads Ekmelily and the SoundFont, and tells you if the Bravura font is missing. Tests, with Chrome
-installed for those of the player:
-
-```
-lilypond/test.sh
-```
+Install everything as in [Writing sheet music](../guides/sheet-music.md#setup). `lilypond/test.sh` runs the tests, with
+Chrome for those of the player.
 
 ## Website
 

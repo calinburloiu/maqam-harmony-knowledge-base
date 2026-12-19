@@ -4,7 +4,7 @@
 %        sharp/flat part             up/down   number of steps
 % One step is 1/12 tone, 16.7 cents. Examples: bdi, bfui, csdi, bfdii.
 %
-% Needs Ekmelily and the Bravura font; render with render.sh. See research/sagittal-72-edo.md.
+% Needs Ekmelily and the Bravura font; render with render.sh. See guides/sagittal-72-edo.md.
 
 ekmFont = "Bravura"
 \include "ekmel.ily"

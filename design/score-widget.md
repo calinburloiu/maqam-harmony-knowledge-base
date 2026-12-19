@@ -1,7 +1,7 @@
 # Score widget: a player for web pages
 
 **Status:** built on 19 December 2026, in `lilypond/score-player.js`. It needs the [shared core](score-core.md), which
-makes its data. To use it, see [Writing played scores](../lilypond/README.md).
+makes its data. To use it, see [Playing scores](../lilypond/README.md).
 
 The widget shows a score with a play button and a slider. Notes are colored while they sound, and a click on a note
 moves the slider to it. A page can hold several, each with its own data.

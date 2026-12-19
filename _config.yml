@@ -12,7 +12,7 @@ aux_links:
 # Folders that become sections of the menu: see _plugins/sections.rb.
 sections:
   theory: Theory
-  research: Research
+  guides: Guides
   design: Design
 
 defaults:
@@ -22,7 +22,9 @@ defaults:
   - scope: { path: README.md }
     values: { title: Home, nav_order: 1 }
   - scope: { path: lilypond/README.md }
-    values: { title: Writing played scores, nav_order: 9 }
+    values: { title: Playing scores, nav_order: 9 }
+  - scope: { path: guides/sheet-music.md }
+    values: { nav_order: 1 }
 
 titles_from_headings: { strip_title: false }
 readme_index: { with_frontmatter: true }

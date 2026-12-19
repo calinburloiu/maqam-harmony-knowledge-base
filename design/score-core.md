@@ -1,7 +1,7 @@
 # Played scores: the shared core
 
 **Status:** built on 19 December 2026, in `lilypond/scoreplay/`. To use it, see
-[Writing played scores](../lilypond/README.md). This file explains why it works as it does.
+[Playing scores](../lilypond/README.md). This file explains why it works as it does.
 
 Two features show sheet music whose notes are colored while they sound:
 
@@ -260,5 +260,5 @@ Not tested: a real performance, repeats, and pieces longer than a few lines, exc
 - Müller, Meinard, Yigitcan Özer, Michael Krause, Thomas Prätzlich and Jonathan Driedger. 2021. "Sync Toolbox: A Python
   Package for Efficient, Robust, and Accurate Music Synchronization." *Journal of Open Source Software* 6(64).
   [doi:10.21105/joss.03434](https://doi.org/10.21105/joss.03434).
-- [72-EDO in mixed Sagittal](../research/sagittal-72-edo.md) and [LilyPond in general](../research/lilypond.md), in this
+- [Writing sheet music](../guides/sheet-music.md) and [72-EDO in mixed Sagittal](../guides/sagittal-72-edo.md), in this
   repository.

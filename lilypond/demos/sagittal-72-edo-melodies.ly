@@ -14,7 +14,7 @@ gap = \markup \vspace #1
   \addlyrics { g gui guii guiii gsdii gsdi gs g gdi gdii gdiii gfuii gfui gf } }
 \gap
 \markup \bold "2. Harmonics 4:5:6:7:9:11 on C"
-\score { \new Staff { \time 6/4 c'4 edi' g' bfdii' d'' fuiii'' | <c' edi' g' bfdii' d'' fuiii''>1. \bar "|." }
+\score { \new Staff { \time 6/4 c'4 edi' g' bfdii' d'' fsdiii'' | <c' edi' g' bfdii' d'' fsdiii''>1. \bar "|." }
   \addlyrics { "4" "5" "6" "7" "9" "11" } }
 \gap
 \markup \bold "3. Quartal shapes on each degree of C Rast, with E and B a koma flat"

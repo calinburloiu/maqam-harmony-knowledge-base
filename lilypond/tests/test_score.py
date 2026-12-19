@@ -60,10 +60,27 @@ def test_tempo_grace_notes_voices_and_sagittal(tmp_path):
     assert notes[0, 65, "1"].length == Fraction(1, 4)
 
 
+def test_ties_in_chords(tmp_path):
+    score = compile(tmp_path, r"\score { \new Staff { <d' g'~ c''~>1 <f'~ g' c''~> <f' b'~ c''> <a' b' e''> } }")
+    lengths = {(n.onset, n.step72): n.length for n in score.notes}
+    assert lengths == {(0, 12): 1, (0, 42): 2, (0, 72): 3, (1, 30): 2, (2, 66): 2, (3, 54): 1, (3, 96): 1}
+
+
 def test_tie_across_lines(tmp_path):
     score = compile(tmp_path, r"\score { \new Staff { c'1~ \break c'1 } }")
     assert [n.length for n in score.notes] == [2]
     assert score.svgs[0].count('class="Tie" data-note="n0"') == 2
+
+
+@pytest.mark.parametrize("guide", sorted(REPO.glob("guides/*.md")), ids=lambda p: p.stem)
+def test_examples_in_the_guides_compile(guide, tmp_path):
+    blocks = re.findall(r"^```lilypond\n(.*?)^```", guide.read_text(), re.M | re.S)
+    examples = [block for block in blocks if "\\version" in block]
+    assert examples
+    for number, music in enumerate(examples):
+        source = tmp_path / f"example-{number}.ly"
+        source.write_text(music.replace("../../lilypond", str(LILYPOND_DIR)))
+        assert read(source, "tall", tmp_path).notes
 
 
 @pytest.mark.parametrize("music", [r"\repeat volta 2 { c'4 }", r"\repeat percent 2 { c'1 }", "r1"])
