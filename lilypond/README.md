@@ -8,7 +8,11 @@ sounds, about videos, and about the website.
 
 ## Tempo
 
-Without a `\tempo`, a score plays at 96 quarter notes a minute. To set another one without printing it:
+Without a `\tempo`, a score plays at 96 quarter notes a minute. Chords written as whole notes would be slow, so
+`\chordExample` plays 48 whole notes a minute, 1.25 seconds a chord. In a score without it, write `\chordTempo` before
+the chords. Both come from `lilypond/example.ily`, where the number can be changed for all of them.
+
+To set another tempo without printing it:
 
 ```lilypond
 \score { \new Staff { \tempo 4 = 60 \omit Score.MetronomeMark a'4 bfui' csdi'' d'' } }

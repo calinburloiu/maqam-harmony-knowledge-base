@@ -73,6 +73,7 @@ A melody:
 - Write octaves in full: `c'` is middle C, and `c''` is the one above.
 - A file can hold several examples, each with its own `\title`.
 - `example.ily` hides time signatures and bar numbers.
+- Melodies play at 96 quarter notes a minute, and `\chordExample` at 48 whole notes. See [Tempo](../lilypond/README.md#tempo).
 - Write no `\midi`. Every score already plays on the website, [unless it has repeat signs](../lilypond/README.md#tempo).
 
 ## Microtones
@@ -119,13 +120,13 @@ Conventions:
 \retune e ediii \chordmode { a1:sus4/e bf:sus4+/f e:sus4.5-/bf }
 ```
 
-This works for all sus2 and sus4 chords. LilyPond gets others wrong: C `E\!/` G would be a plain C. Then `render.sh`
-warns of a "wrong chord symbol". There is no convention yet for such chords, so ask the author which symbol they want,
-and add it to `chordExceptions` in `lilypond/example.ily`, spelled from C:
+This works for all sus2 and sus4 chords.
 
-```lilypond
-<c ediii g>1-\markup \super \concat { \chordAccidental #'diii "3" }
-```
+**Do not use chords with a quarter tone third**, such as C `E\!/` G: they are dissonant. LilyPond would also print that
+one as a plain C.
+
+When `render.sh` warns of a "wrong chord symbol", and the chord is one you want, add its symbol to `chordExceptions` in
+`lilypond/example.ily`, spelled from C. `\chordAccidental #'diii` draws an arrow there.
 
 ## Setup
 

@@ -81,10 +81,13 @@ retune =
         m))
     music))
 
+% The tempo of examples with one chord a bar, in whole notes a minute: 1.25 seconds a chord. It is not printed.
+chordTempo = \set Score.tempoWholesPerMinute = #48
+
 % Chord symbols over a right-hand staff and a bass staff.
 chordExample =
 #(define-scheme-function (symbols right left) (ly:music? ly:music? ly:music?)
   #{ \score { <<
-    \new ChordNames { #symbols }
+    \new ChordNames { \chordTempo #symbols }
     \new PianoStaff << \new Staff { #right } \new Staff { \clef bass #left } >>
   >> } #})

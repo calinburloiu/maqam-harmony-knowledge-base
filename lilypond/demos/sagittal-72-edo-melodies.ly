@@ -19,7 +19,7 @@ gap = \markup \vspace #1
 \gap
 \markup \bold "3. Quartal shapes on each degree of C Rast, with E and B a koma flat"
 \score { \new PianoStaff <<
-  \new Staff { \accidentalStyle forget
+  \new Staff { \accidentalStyle forget \set Score.tempoWholesPerMinute = #48
     <d' g' c''>1 <edi' a' d''> <f' bdi' edi''> <g' c'' f''> <a' d'' g''> <bdi' edi'' a''> <c'' f'' bdi''> \bar "|." }
   \new Staff { \clef bass \accidentalStyle forget d1 edi f g, a, bdi, c \bar "|." } >> }
 \gap
