@@ -9,7 +9,7 @@ Tested with LilyPond 2.26.0. See [LilyPond in general](lilypond.md) for renderin
 
 ## Example
 
-```lilypond source
+```lilypond
 \version "2.26.0"
 \include "hel-arabic.ly"
 \language "english"

@@ -5,7 +5,7 @@ Notes on harmony for Ottoman, Turkish and Arabic modal music, with examples in s
 On [the website](https://calinburloiu.github.io/maqam-harmony-knowledge-base/) the scores play: press the button, or
 click a note to move to it. For example, a made-up phrase in Hicaz on A:
 
-```lilypond
+```lilypond score
 \score { \new Staff {
   d''4. csdi''8 bfui'4 a' | bfui'8 csdi'' d''4 d''2 | e''8 d'' csdi'' bfui' csdi''4 d'' | d''8 csdi'' bfui'4 a'2 \bar "|."
 } }

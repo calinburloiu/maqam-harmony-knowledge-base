@@ -12,22 +12,22 @@ link the SVG as an image. It becomes a player because `NAME.ly` is next to it:
 ![The D shape in its three positions](quartal-harmony/shapes.svg)
 ```
 
-**A short score in the text.** A `lilypond` block becomes a player too. `example.ily` is included for you, unless the
-block has its own `\version`:
+**A short score in the text.** A `lilypond score` block becomes a player too. `example.ily` is included for you,
+unless the block has its own `\version`:
 
 ````markdown
-```lilypond
+```lilypond score
 \score { \new Staff { a'4 bfui' csdi'' d'' } }
 ```
 ````
 
-To show the code instead, write `source` after `lilypond` on the first line of the block.
+A plain `lilypond` block shows the code. GitHub shows both kinds as code, because it cannot draw the notes.
 
 ## Tempo
 
 Without a `\tempo`, a score plays at 96 quarter notes a minute. To set another one without printing it:
 
-```lilypond source
+```lilypond
 \score { \new Staff { \tempo 4 = 60 \omit Score.MetronomeMark a'4 bfui' csdi'' d'' } }
 ```
 

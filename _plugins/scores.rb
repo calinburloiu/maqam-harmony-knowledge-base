@@ -1,7 +1,7 @@
 # Turns scores in markdown into players, built by lilypond/play.py. See lilypond/README.md.
 #
 #   ![Alt text](folder/NAME.svg)   when NAME.ly is next to NAME.svg
-#   ```lilypond                    a block of music; "```lilypond source" stays code
+#   ```lilypond score              a block of music; a plain "```lilypond" stays code
 
 require "cgi"
 require "digest"
@@ -25,7 +25,7 @@ module Scores
     path.delete_prefix("#{site.source}/") if path.start_with?("#{site.source}/") && File.file?(path)
   end
 
-  # Yields the text of every ```lilypond block, and puts the result in its place.
+  # Yields the text of every ```lilypond score block, and puts the result in its place.
   def self.replace_blocks(markdown)
     fence, block = nil, nil
     markdown.lines.flat_map do |line|
@@ -38,7 +38,7 @@ module Scores
         block ? (block << line; []) : [line]
       elsif line =~ /\A {0,3}(`{3,}|~{3,})\s*([^`]*)\z/
         fence = $1
-        $2.strip == "lilypond" ? (block = []; []) : [line]
+        $2.split == %w[lilypond score] ? (block = []; []) : [line]
       else
         [line]
       end

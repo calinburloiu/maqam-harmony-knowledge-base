@@ -22,7 +22,7 @@ Tested with LilyPond 2.26.0, Ekmelily at commit `7538232` (13 December 2026) and
 
 For example, the Hicaz tetrachord, in a file in `theory/NOTE/`:
 
-```lilypond source
+```lilypond
 \version "2.26.0"
 \include "../../lilypond/example.ily"
 \score { \new Staff { a'4 bfui' csdi'' d'' } }
